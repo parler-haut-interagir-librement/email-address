@@ -1,8 +1,17 @@
 # Changelog
 
+[Français](CHANGELOG.fr.md)
+
 All notable changes to `phil/email-address` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
+
+## 0.1.1-alpha - 2026-12-16
+
+### Security
+
+- Requires `symfony/validator` 8.2.2: the security releases of Symfony of 2026-12-16 fix the advisories on the earlier
+  versions, which are no longer accepted. The advisories fixed: `symfony/validator` `CVE-2026-151738` (high).
 
 ## 0.1.0-alpha - 2026-11-12
 
