@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=237e3856ad9ceed1b95c23b048651c334c963884f5e78bce6b363d505c0f3012 -->
+<!-- phil-dev source-sha256=bd27858d1bd8b0a4bfa83d91da686517dc70b564287a47647435b5c10435af0e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,25 @@
 Tous les changements notables de `phil/email-address` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.2-alpha - 2026-12-26
+
+### Modifié
+
+- Les deux listes fournies contiennent leurs données : 1 435 domaines de premier niveau de la liste 2026122400 de
+  l'IANA, et 12 717 domaines jetables du commit `5ce4fd91` de `disposable-email-domains`. Les deux étaient vides :
+  `TopLevelDomains::bundled()`, `DisposableDomains::bundled()` et la contrainte `DeliverableEmailAddress` ne refusaient
+  donc rien par elles. Une adresse sous un domaine que la zone racine ne délègue pas est maintenant refusée, celles de
+  `.test`, `.example`, `.invalid`, `.localhost`, `.local` et `.internal` comprises. Une application qui écrit à un
+  domaine interne donne sa propre liste par `TopLevelDomains::of()`, ou règle `knownTopLevelDomain: false`. Voir
+  [Domaines](doc/fr/domains.md#domaines-de-premier-niveau).
+- Les dépendances de développement nomment `phil/bench`, qui exécute les bancs d'essai.
+
+### Corrigé
+
+- Les importateurs des domaines jetables et des domaines de premier niveau refusent une liste sans aucun domaine, un
+  téléchargement interrompu ou une page de commentaires, avec `InvalidDomainList` : elle vidait la liste fournie, et plus
+  rien n'était vérifié. La dernière liste importée reste, avec sa version dans `data/VERSION`, que le message nomme.
 
 ## 0.1.1-alpha - 2026-12-16
 

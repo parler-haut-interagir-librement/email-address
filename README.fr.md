@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=bb25df20282847ff0955ed2dd5b78a5025cea0dc8984b28ce9835cc3ea76c7fb -->
+<!-- phil-dev source-sha256=68525fd747885b07839376ca57e27becccd6f1c498e32a3c6e16d60520670313 -->
 # phil/email-address
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/email-address/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/email-address)
 
 **Acceptez les adresses auxquelles un serveur de courriel peut livrer, refusez les autres, et attrapez la faute de
 frappe avant qu'elle ne rebondisse.**
@@ -37,7 +39,7 @@ sous-domaines ; `Contract\MailDomainResolver` est le port vers le DNS, avec `Dns
 | Parties locales non ASCII (RFC 6531), parties locales entre guillemets et littéraux IP, chacun quand il est permis | Implémenté et testé |
 | Domaines refusés et domaines seuls permis, avec leurs sous-domaines | Implémenté et testé |
 | Domaines jetables : la liste, la fusion, l'importateur et sa commande | Implémenté et testé |
-| Les listes fournies dans `data/` | Pas encore importées : les deux importateurs sont prêts, `data/VERSION` indique `none` pour chacune |
+| Les listes fournies dans `data/` | Importées : la source et la version de chacune sont dans `data/VERSION` |
 | MX, MX nul (RFC 7505) et A/AAAA par un port, adaptateur `dns_get_record()` | Implémenté et testé |
 | Suggestions pour les fautes de frappe des domaines bien connus et de `com`, `net` et `org` | Implémenté et testé |
 | Domaines de premier niveau connus : la liste, l'importateur de l'IANA et sa commande | Implémenté et testé |

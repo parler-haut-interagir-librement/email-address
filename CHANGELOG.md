@@ -6,6 +6,24 @@ All notable changes to `phil/email-address` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.1.2-alpha - 2026-12-26
+
+### Changed
+
+- The two bundled lists hold their data: 1,435 top-level domains of the IANA list 2026122400, and 12,717 disposable
+  domains of the commit `5ce4fd91` of `disposable-email-domains`. Both were empty, so that `TopLevelDomains::bundled()`,
+  `DisposableDomains::bundled()` and the constraint `DeliverableEmailAddress` refused nothing by them. An address under a
+  domain the root zone does not delegate is now refused, those of `.test`, `.example`, `.invalid`, `.localhost`, `.local`
+  and `.internal` included. An application that writes to an internal domain gives its own list through
+  `TopLevelDomains::of()`, or sets `knownTopLevelDomain: false`. See [Domains](doc/domains.md#top-level-domains).
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Fixed
+
+- The importers of disposable domains and of top-level domains refuse a list that holds no domain, a download cut short
+  or a page of comments, with `InvalidDomainList`: it emptied the bundled list, and nothing was checked any more. The
+  last list imported stays, with its release in `data/VERSION`, which the message names.
+
 ## 0.1.1-alpha - 2026-12-16
 
 ### Security

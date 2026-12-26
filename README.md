@@ -1,5 +1,7 @@
 # phil/email-address
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/email-address/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/email-address)
+
 **Accept the addresses a mail server can deliver to, refuse the rest, and catch the slip before it bounces.**
 
 phil/email-address reads an email address as people type it and checks it in order: its syntax, as the mailbox of
@@ -32,7 +34,7 @@ The design: `EmailAddress` is the value — the part before the @ as written, th
 | Non-ASCII local parts (RFC 6531), quoted local parts and IP literals, each when allowed | Implemented and tested |
 | Denied domains and allowed-only domains, with their subdomains | Implemented and tested |
 | Disposable domains: the list, merging, the importer and its command | Implemented and tested |
-| The bundled lists in `data/` | Not imported yet: both importers are ready, `data/VERSION` says `none` for each |
+| The bundled lists in `data/` | Imported: the source and the release of each are in `data/VERSION` |
 | MX, null MX (RFC 7505) and A/AAAA through a port, `dns_get_record()` adapter | Implemented and tested |
 | Suggestions for slips of well-known domains and of `com`, `net` and `org` | Implemented and tested |
 | Known top-level domains: the list, the IANA importer and its command | Implemented and tested |
